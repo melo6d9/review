@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <title>7 Village Noodles House — How was your experience?</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: #0f1117;
+      color: #e2e8f0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 20px;
+    }
+
+    .card {
+      background: #1a1d27;
+      border: 1px solid #2d3148;
+      border-radius: 20px;
+      padding: 36px 28px;
+      max-width: 420px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0,0,0,.4);
+    }
+
+    .logo {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #a78bfa;
+      letter-spacing: 2px;
+      margin-bottom: 4px;
+    }
+    .logo-sub {
+      font-size: 0.78rem;
+      color: #475569;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+    }
+
+    .step { display: none; }
+    .step.active { display: block; }
+
+    .question {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: #e2e8f0;
+      margin-bottom: 28px;
+      line-height: 1.5;
+    }
+
+    /* ── Emoji buttons ── */
+    .emoji-row {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 8px;
+    }
+    .emoji-btn {
+      background: #0f1117;
+      border: 2px solid #2d3148;
+      border-radius: 16px;
+      padding: 16px 10px 12px;
+      cursor: pointer;
+      transition: all .2s;
+      flex: 1;
+      max-width: 110px;
+    }
+    .emoji-btn:hover { border-color: #a78bfa; background: #1e2235; transform: translateY(-2px); }
+    .emoji-btn .emoji  { font-size: 2.4rem; display: block; margin-bottom: 6px; }
+    .emoji-btn .label  { font-size: 0.75rem; color: #64748b; }
+
+    /* ── Google Review step ── */
+    .star-row { font-size: 2rem; margin: 8px 0 16px; letter-spacing: 4px; }
+
+    .review-btn {
+      display: inline-block;
+      background: #4ade80;
+      color: #0f1117;
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 14px 32px;
+      border-radius: 12px;
+      text-decoration: none;
+      transition: background .2s, transform .15s;
+      margin-top: 8px;
+    }
+    .review-btn:hover { background: #86efac; transform: translateY(-1px); }
+
+    .review-note {
+      font-size: 0.78rem;
+      color: #475569;
+      margin-top: 16px;
+      line-height: 1.6;
+    }
+
+    /* ── Feedback form ── */
+    .feedback-intro {
+      font-size: 0.9rem;
+      color: #94a3b8;
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+    .form-group { margin-bottom: 14px; text-align: left; }
+    .form-group label {
+      display: block;
+      font-size: 0.75rem;
+      color: #64748b;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+      margin-bottom: 6px;
+    }
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      background: #0f1117;
+      border: 1px solid #2d3148;
+      border-radius: 10px;
+      color: #e2e8f0;
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      outline: none;
+      font-family: inherit;
+      resize: vertical;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus { border-color: #a78bfa; }
+    .form-group select option { background: #1a1d27; }
+
+    .submit-btn {
+      width: 100%;
+      background: #a78bfa;
+      color: #0f1117;
+      border: none;
+      border-radius: 10px;
+      padding: 13px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background .2s;
+      margin-top: 4px;
+    }
+    .submit-btn:hover { background: #c4b5fd; }
+    .submit-btn:disabled { background: #4c4272; cursor: not-allowed; }
+
+    /* ── Thank you ── */
+    .big-icon { font-size: 3.5rem; margin-bottom: 12px; }
+    .thankyou-title { font-size: 1.3rem; font-weight: 700; margin-bottom: 8px; }
+    .thankyou-sub { font-size: 0.88rem; color: #64748b; line-height: 1.6; }
+
+    .back-link {
+      display: inline-block;
+      margin-top: 24px;
+      font-size: 0.8rem;
+      color: #475569;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+    .back-link:hover { color: #94a3b8; }
+
+    footer {
+      margin-top: 24px;
+      font-size: 0.72rem;
+      color: #2d3148;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <div class="logo">7 Village</div>
+  <div class="logo-sub">Noodles House</div>
+
+  <!-- ── Step 1: Rating ── -->
+  <div class="step active" id="step-1">
+    <div class="question">How was your experience<br>with us today? 🍽️</div>
+    <div class="emoji-row">
+      <button class="emoji-btn" onclick="rate('great')">
+        <span class="emoji">😊</span>
+        <span class="label">Great</span>
+      </button>
+      <button class="emoji-btn" onclick="rate('okay')">
+        <span class="emoji">😐</span>
+        <span class="label">Okay</span>
+      </button>
+      <button class="emoji-btn" onclick="rate('poor')">
+        <span class="emoji">😞</span>
+        <span class="label">Not good</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ── Step 2a: Happy → Google Review ── -->
+  <div class="step" id="step-happy">
+    <div class="big-icon">🌟</div>
+    <div class="question">We're so glad you enjoyed it!</div>
+    <div class="star-row">⭐⭐⭐⭐⭐</div>
+    <p style="font-size:0.9rem;color:#94a3b8;margin-bottom:20px;line-height:1.6;">
+      Would you mind sharing your experience on Google? It takes less than a minute and means the world to us. 🙏
+    </p>
+    <a class="review-btn" href="https://share.google/ck4vzsTZ5zVjqnMeH" target="_blank" onclick="trackReviewClick()">
+      ✍️ &nbsp;Write a Google Review
+    </a>
+    <div class="review-note">
+      Tap the button above → select ⭐⭐⭐⭐⭐ → share your thoughts.<br>
+      Thank you for your support!
+    </div>
+    <div class="back-link" onclick="goBack()">← Back</div>
+  </div>
+
+  <!-- ── Step 2b: Unhappy → Feedback form ── -->
+  <div class="step" id="step-unhappy">
+    <div class="big-icon">💬</div>
+    <div class="question">We're sorry to hear that.</div>
+    <div class="feedback-intro">
+      Please let us know what went wrong — your feedback helps us improve. We'll look into it personally.
+    </div>
+
+    <form id="feedback-form" onsubmit="submitFeedback(event)">
+      <input type="checkbox" name="botcheck" style="display:none;">
+      <div class="form-group">
+        <label>What went wrong?</label>
+        <select name="category" required>
+          <option value="" disabled selected>Select a category</option>
+          <option value="Food quality">Food quality</option>
+          <option value="Service">Service / Staff</option>
+          <option value="Wait time">Wait time</option>
+          <option value="Cleanliness">Cleanliness</option>
+          <option value="Pricing">Pricing</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Tell us more (optional)</label>
+        <textarea name="message" rows="3" placeholder="What could we have done better?"></textarea>
+      </div>
+      <div class="form-group">
+        <label>Your name (optional)</label>
+        <input type="text" name="name" placeholder="e.g. John">
+      </div>
+      <div class="form-group">
+        <label>Contact (optional — for follow-up)</label>
+        <input type="text" name="contact" placeholder="Phone or email">
+      </div>
+      <!-- Hidden field: rating context -->
+      <input type="hidden" name="access_key" value="6141c64b-1f10-47d1-a655-9d314e49cf6a">
+      <input type="hidden" name="subject" value="7 Village — Customer Feedback">
+      <input type="hidden" name="from_name" value="7 Village Review Page">
+      <input type="hidden" name="rating" id="rating-value" value="">
+
+      <button type="submit" class="submit-btn" id="submit-btn">Send Feedback</button>
+    </form>
+    <div class="back-link" onclick="goBack()">← Back</div>
+  </div>
+
+  <!-- ── Step 3: Thank you (after feedback) ── -->
+  <div class="step" id="step-thankyou">
+    <div class="big-icon">🙏</div>
+    <div class="thankyou-title">Thank you for your feedback!</div>
+    <div class="thankyou-sub">
+      We've received your message and will personally look into it.<br><br>
+      We hope to do better and welcome you back to 7 Village Noodles House soon.
+    </div>
+    <div class="back-link" onclick="restart()">← Rate again</div>
+  </div>
+
+</div>
+
+<footer>© 7 Village Noodles House &nbsp;·&nbsp; 2KS Management</footer>
+
+<script>
+  // ── CONFIG ─────────────────────────────────────────────────────────────────
+  const GOOGLE_REVIEW_URL = 'https://share.google/ck4vzsTZ5zVjqnMeH';
+  // ───────────────────────────────────────────────────────────────────────────
+
+  let currentRating = '';
+
+  function showStep(id) {
+    document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+  }
+
+  function rate(rating) {
+    currentRating = rating;
+    document.getElementById('rating-value').value = rating;
+
+    if (rating === 'great') {
+      document.querySelector('#step-happy a.review-btn').href = GOOGLE_REVIEW_URL;
+      showStep('step-happy');
+    } else {
+      showStep('step-unhappy');
+    }
+  }
+
+  function goBack() { showStep('step-1'); }
+  function restart() { showStep('step-1'); }
+
+  function trackReviewClick() {
+    // Optional: analytics ping — no-op for now
+  }
+
+  async function submitFeedback(e) {
+    e.preventDefault();
+    const btn  = document.getElementById('submit-btn');
+    const form = document.getElementById('feedback-form');
+    btn.disabled = true;
+    btn.textContent = 'Sending...';
+
+    try {
+      const data = new FormData(form);
+      const res  = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        body: data,
+        headers: { 'Accept': 'application/json' },
+      });
+      if (res.ok) {
+        showStep('step-thankyou');
+      } else {
+        throw new Error('Submission failed');
+      }
+    } catch {
+      btn.disabled = false;
+      btn.textContent = 'Send Feedback';
+      alert('Something went wrong. Please try again.');
+    }
+  }
+</script>
+
+</body>
+</html>
